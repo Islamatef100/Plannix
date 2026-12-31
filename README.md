@@ -7,10 +7,16 @@ Plannix is a desktop planner for people balancing work and independent study. St
 
 ![Light theme showing the Saturday-to-Friday workweek, daily tasks and an upcoming event](assets/work.png)
 
+## What's new in [Plannix 1.0.1](https://github.com/Islamatef100/Plannix/releases/tag/v1.0.1)
+
+- Downloads use the supplied video title. If a file already exists, Plannix adds a number such as `Lesson (1).mp4` and keeps the original. Windows filename limits apply.
+- In Media Player, skip forward 30 seconds or rewind 10 seconds with the buttons or arrow keys. Quick taps combine into one seek, and the timeline moves smoothly. Reduced motion is supported.
+- Switch to another tab to pause a local video. Return to resume at the same position with the playlist and layout intact. A manually paused video stays paused. This works for standalone files too, within the same app session.
+
 ## Install on Windows
 
 1. Use **Windows 10 or 11 (64-bit)** with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) and the [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Install missing prerequisites before going offline.
-2. Download **Plannix-Setup.exe** from [Releases](https://github.com/Islamatef100/Plannix/releases/latest). GitHub's automatically generated source archives contain this guide and screenshots.
+2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v1.0.1/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
 3. Run the installer. Choose a private folder where your Windows account can write files, select whether to create a desktop shortcut, and review the installation.
 4. Open Plannix from the Start menu or the desktop shortcut. For an update, back up your workspace, close Plannix and install into the same folder.
 
