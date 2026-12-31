@@ -5,6 +5,8 @@
 
 Plannix is a desktop planner for people balancing work and independent study. Start with today's tasks on the dashboard, turn a course into a roadmap, and use Focus mode to work through one task at a time. Your workspace lives in a local SQLite database. The core planner works offline without an account.
 
+[Watch the Egyptian Arabic walkthrough (MP4, 1080p)](https://github.com/Islamatef100/Plannix/releases/download/v1.0.2/Plannix-Demo-EG.mp4) · 5 min 18 sec · Sample workspace
+
 ![Light theme showing the Saturday-to-Friday workweek, daily tasks and completion status](assets/work.png)
 
 ## What's new in [Plannix 1.0.2](https://github.com/Islamatef100/Plannix/releases/tag/v1.0.2)
