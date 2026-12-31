@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/plannix.png" width="84" alt="Plannix"></p>
 <h1 align="center">Plannix</h1>
 <p align="center">Plan your workweek, organize what you want to learn, and track your progress on Windows.</p>
-<p align="center"><strong><a href="https://github.com/Islamatef100/Plannix/releases/latest/download/Plannix-Setup.exe">Download Plannix for Windows x64</a></strong> · <a href="https://github.com/Islamatef100/Plannix/releases">Release notes and checksums</a></p>
+<p align="center"><strong><a href="https://github.com/Islamatef100/Plannix/releases/latest/download/Plannix-Setup.exe">Download Plannix for Windows x64</a></strong> · <a href="#quick-install-or-update-with-powershell">Install via PowerShell</a> · <a href="https://github.com/Islamatef100/Plannix/releases">Release notes and checksums</a></p>
 
 Plannix is a desktop planner for people balancing work and independent study. Start with today's tasks on the dashboard, turn a course into a roadmap, and use Focus mode to work through one task at a time. Your workspace lives in a local SQLite database. The core planner works offline without an account.
 
@@ -20,6 +20,22 @@ Plannix is a desktop planner for people balancing work and independent study. St
 ![Learning analytics showing weekly percentages and daily progress](assets/analytics.png)
 
 ## Install on Windows
+
+### Quick install or update with PowerShell
+
+On Windows 10 or 11 (64-bit), close Plannix and open **Windows Terminal → PowerShell** as your normal user. Paste this command and press Enter.
+
+```powershell
+irm https://islamatef100.github.io/Plannix/install.ps1 | iex
+```
+
+This runs the [installation script](https://github.com/Islamatef100/Plannix/blob/main/docs/install.ps1) directly from GitHub Pages. Review it first and run it only if you trust this project. The script downloads the latest stable installer, checks its SHA-256 against the release checksum and runs setup silently. The checksum checks file integrity. The installer is unsigned.
+
+On first install, Plannix uses `%LOCALAPPDATA%\Programs\Plannix` and creates a desktop shortcut. Open Plannix from Start. To update, back up your workspace, close Plannix and run the same command again. Setup keeps your installation folder and desktop shortcut preference.
+
+You need the Windows prerequisites listed below. To choose your own folder or skip the shortcut, use the interactive installer.
+
+### Interactive installation
 
 1. Use **Windows 10 or 11 (64-bit)** with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) and the [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Install missing prerequisites before going offline.
 2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v1.0.2/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
