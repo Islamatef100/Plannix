@@ -5,18 +5,22 @@
 
 Plannix is a desktop planner for people balancing work and independent study. Start with today's tasks on the dashboard, turn a course into a roadmap, and use Focus mode to work through one task at a time. Your workspace lives in a local SQLite database. The core planner works offline without an account.
 
-![Light theme showing the Saturday-to-Friday workweek, daily tasks and an upcoming event](assets/work.png)
+![Light theme showing the Saturday-to-Friday workweek, daily tasks and completion status](assets/work.png)
 
-## What's new in [Plannix 1.0.1](https://github.com/Islamatef100/Plannix/releases/tag/v1.0.1)
+## What's new in [Plannix 1.0.2](https://github.com/Islamatef100/Plannix/releases/tag/v1.0.2)
 
-- Downloads use the supplied video title. If a file already exists, Plannix adds a number such as `Lesson (1).mp4` and keeps the original. Windows filename limits apply.
-- In Media Player, skip forward 30 seconds or rewind 10 seconds with the buttons or arrow keys. Quick taps combine into one seek, and the timeline moves smoothly. Reduced motion is supported.
-- Switch to another tab to pause a local video. Return to resume at the same position with the playlist and layout intact. A manually paused video stays paused. This works for standalone files too, within the same app session.
+- Pause or resume one download or a whole playlist. Cancel removes unfinished transfers and partial files, keeping completed videos. Resuming from the last byte depends on the source.
+- Play local videos from tasks and Watch queue using Media Player. Playlists start collapsed and can be opened at any time.
+- Review daily completion rings in Learning analytics. Click a day to see its tasks.
+- Click a desktop reminder to dismiss it and mark it read, or use the read icon in the inbox. Banners close automatically after ten seconds.
+- Add WhatsApp to Profile using an international phone number beginning with + and the country code.
+
+![Learning analytics showing weekly percentages and daily progress](assets/analytics.png)
 
 ## Install on Windows
 
 1. Use **Windows 10 or 11 (64-bit)** with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) and the [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Install missing prerequisites before going offline.
-2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v1.0.1/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
+2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v1.0.2/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
 3. Run the installer. Choose a private folder where your Windows account can write files, select whether to create a desktop shortcut, and review the installation.
 4. Open Plannix from the Start menu or the desktop shortcut. For an update, back up your workspace, close Plannix and install into the same folder.
 
@@ -38,7 +42,7 @@ Get-FileHash .\Plannix-Setup.exe -Algorithm SHA256
 | **Media Player** | Open a local video, import a folder, organize playlists and resume progress. Files stay in their original locations. |
 | **Profile** | Keep your projects, technical skills, CV and social links together. |
 
-![Dark theme showing a monthly learning calendar, task progress and daily events](assets/calendar.png)
+![Dark theme showing a monthly learning calendar, task progress and the selected day](assets/calendar.png)
 
 ## Offline and online features
 
@@ -68,4 +72,3 @@ The local database and its backups are unencrypted. Store them privately. Never 
 [Report a problem](https://github.com/Islamatef100/Plannix/issues/new) with your Plannix version, Windows version, steps to reproduce and expected behavior. Remove personal details from screenshots before posting.
 
 Created by [Islam Atef](https://github.com/Islamatef100).
-
