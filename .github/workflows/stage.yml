@@ -1,0 +1,54 @@
+name: Assemble Plannix 2.2.0
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify-and-stage:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Islamatef100/Plannix'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check the unpublished release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Islamatef100/Plannix/releases/507953057 > draft.json
+          jq -e '.draft == true and .tag_name == "v2.2.0"' draft.json
+      - name: Retrieve the four approved package archives
+        env:
+          WIN: ${{ secrets.PLANNIX_220_WINDOWS }}
+          ARM: ${{ secrets.PLANNIX_220_MAC_ARM }}
+          INTEL: ${{ secrets.PLANNIX_220_MAC_INTEL }}
+          DEB: ${{ secrets.PLANNIX_220_DEBIAN }}
+        run: |
+          set -euo pipefail
+          fetch() {
+            curl -fsS --retry 2 --proto '=https' "$1" -o package.zip
+            echo "$2  package.zip" | sha256sum -c -
+            unzip -p package.zip "$3" > "$3"
+          }
+          fetch "$ARM" 27abf1329f10b7344e7540490ab78f11edff2d4519a9319969f5c31e7e9780cb Plannix-macOS-arm64.pkg
+          fetch "$INTEL" 8e0cd46d5cc5405de0665e4da75e78a6022747a3229a785c20cbc6ca3187e2ca Plannix-macOS-x64.pkg
+          fetch "$DEB" 78d1fcb40fa6b7f82444021c6a1afc7aa2fce376cdf9468cff96edbf61a57777 Plannix-linux-amd64.deb
+          fetch "$WIN" 8f58a8281949f9d39e0197eba5cf3b11ae81fa282557f90af0e2003c8b0cb828 Plannix-Setup.exe
+      - name: Compare original file hashes and stage installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > expected <<'CHECKSUMS'
+          8e47c38b503b4b240b722ff13e4c946694d1fc6b427f3a0b48ba9e6b6773037c  Plannix-linux-amd64.deb
+          b0148d7e76bf1bfbe91774420a0a3c5562ba12501c20293570de97141cbe570a  Plannix-macOS-x64.pkg
+          cabb165b1681d3106109ad79a0b1d6cd17871c3f969088f171889f90ad73e122  Plannix-macOS-arm64.pkg
+          1d17ce62b3423ec44fbbfa96bad72a968a31d17d9b44bc43baff05b569077ecd  Plannix-Setup.exe
+          CHECKSUMS
+          sha256sum -c expected
+          for file in Plannix-*; do
+            hash=$(sha256sum "$file" | cut -d' ' -f1)
+            grep -Fx "$hash  $file" expected
+            if jq -e --arg f "$file" --arg sha "sha256:$hash" '.assets[] | select(.name==$f and .digest==$sha)' draft.json >/dev/null; then continue; fi
+            curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
+              --data-binary "@$file" "https://uploads.github.com/repos/Islamatef100/Plannix/releases/507953057/assets?name=$file" \
+              | jq -e --arg sha "sha256:$hash" '.digest==$sha'
+          done
