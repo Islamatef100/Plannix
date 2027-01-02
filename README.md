@@ -1,21 +1,30 @@
 <p align="center"><img src="assets/plannix.png" width="84" alt="Plannix"></p>
 <h1 align="center">Plannix</h1>
-<p align="center">Plan your workweek, organize what you want to learn, and track your progress on Windows.</p>
-<p align="center"><strong><a href="https://github.com/Islamatef100/Plannix/releases/latest/download/Plannix-Setup.exe">Download Plannix for Windows x64</a></strong> · <a href="#quick-install-or-update-with-powershell">Install via PowerShell</a> · <a href="https://github.com/Islamatef100/Plannix/releases">Release notes and checksums</a></p>
+<p align="center">Plan your workweek, organize what you want to learn, and track your progress on Windows, Linux and macOS.</p>
+<p align="center"><strong><a href="#download-plannix-200">Download for Windows, Linux or macOS</a></strong> · <a href="#quick-install-or-update-with-powershell">Windows PowerShell</a> · <a href="#install-on-linux">Linux Terminal</a> · <a href="#install-on-macos">Mac Terminal</a></p>
 
 Plannix is a desktop planner for people balancing work and independent study. Start with today's tasks on the dashboard, turn a course into a roadmap, and use Focus mode to work through one task at a time. Your workspace lives in a local SQLite database. The core planner works offline without an account.
 
 [Watch the Egyptian Arabic walkthrough (MP4, 1080p)](https://github.com/Islamatef100/Plannix/releases/download/v1.0.2/Plannix-Demo-EG.mp4) · 5 min 18 sec · Sample workspace
 
+## Download Plannix 2.0.0
+
+| Operating system | Installer | Installation |
+| --- | --- | --- |
+| Windows 10 or 11, x64 | [Plannix-Setup.exe](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-Setup.exe) | [Windows setup](#install-on-windows) |
+| Ubuntu or Debian desktop, x64 | [Plannix-linux-amd64.deb](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-linux-amd64.deb) | [Linux setup](#install-on-linux) |
+| macOS, Apple Silicon | [Plannix-macOS-arm64.pkg](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-macOS-arm64.pkg) | [Mac setup](#install-on-macos) |
+| macOS, Intel | [Plannix-macOS-x64.pkg](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-macOS-x64.pkg) | [Mac setup](#install-on-macos) |
+
+[Release notes](https://github.com/Islamatef100/Plannix/releases/tag/v2.0.0) · [SHA-256 checksums](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/SHA256SUMS.txt)
+
+Plannix 2.0.0 brings the same workspace and layout to Electron on Windows, Linux and macOS. The app includes its own desktop runtime and SQLite service. No separate Electron, Node.js or .NET SDK installation is needed.
+
+**Upgrading from Windows 1.x?** Make a full SQLite backup in Settings, close Plannix and keep the same installation folder. Your existing workspace stays in place. The PowerShell command below also installs the latest release.
+
+The Windows and Linux packages are unsigned. The Mac application is ad-hoc signed, without Apple notarization or a signed installer certificate. Your operating system or administrator may block installation. Check the published checksum before running a package. A checksum verifies the download's integrity and does not prove publisher identity.
+
 ![Light theme showing the Saturday-to-Friday workweek, daily tasks and completion status](assets/work.png)
-
-## What's new in [Plannix 1.0.2](https://github.com/Islamatef100/Plannix/releases/tag/v1.0.2)
-
-- Pause or resume one download or a whole playlist. Cancel removes unfinished transfers and partial files, keeping completed videos. Resuming from the last byte depends on the source.
-- Play local videos from tasks and Watch queue using Media Player. Playlists start collapsed and can be opened at any time.
-- Review daily completion rings in Learning analytics. Click a day to see its tasks.
-- Click a desktop reminder to dismiss it and mark it read, or use the read icon in the inbox. Banners close automatically after ten seconds.
-- Add WhatsApp to Profile using an international phone number beginning with + and the country code.
 
 ![Learning analytics showing weekly percentages and daily progress](assets/analytics.png)
 
@@ -37,8 +46,8 @@ You need the Windows prerequisites listed below. To choose your own folder or sk
 
 ### Interactive installation
 
-1. Use **Windows 10 or 11 (64-bit)** with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) and the [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Install missing prerequisites before going offline.
-2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v1.0.2/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
+1. Use **Windows 10 or 11 (64-bit)** with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48). Install missing prerequisites before going offline.
+2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
 3. Run the installer. Choose a private folder where your Windows account can write files, select whether to create a desktop shortcut, and review the installation.
 4. Open Plannix from the Start menu or the desktop shortcut. For an update, back up your workspace, close Plannix and install into the same folder.
 
@@ -62,6 +71,48 @@ Get-FileHash .\Plannix-Setup.exe -Algorithm SHA256
 
 ![Dark theme showing a monthly learning calendar, task progress and the selected day](assets/calendar.png)
 
+## Install on Linux
+
+Close Plannix and run this in Terminal as your normal user on an x64 desktop with Bash, curl, APT and sudo.
+
+```bash
+curl -fsSL https://islamatef100.github.io/Plannix/install.sh | bash
+```
+
+The [installer script](docs/install.sh) checks the system architecture and the latest package checksum before calling APT. Review the script before running it. Use the same command for updates.
+
+**Manual option**
+
+Download the amd64 Debian package. In a terminal opened in the download directory, compare the printed SHA-256 value with the release checksum, then install with APT.
+
+```bash
+sha256sum Plannix-linux-amd64.deb
+sudo apt install ./Plannix-linux-amd64.deb
+```
+
+Launch Plannix from the applications menu or run `plannix` as your normal user. The app is installed under `/opt/Plannix`. This package targets Debian-based x64 desktops. The packaged app was tested on Ubuntu 24.04.
+
+## Install on macOS
+
+Close Plannix and paste this into Terminal as your normal user.
+
+```bash
+curl -fsSL https://islamatef100.github.io/Plannix/install.sh | bash
+```
+
+The [installer script](docs/install.sh) selects Apple Silicon or Intel, verifies the latest package checksum and calls the system installer with sudo. Review the script before running it. Use the same command for updates. Your Mac may block this unsigned package.
+
+**Manual option**
+
+In **Apple menu → About This Mac**, choose the arm64 package for an Apple chip or the x64 package for an Intel processor. Check the installer hash in Terminal with `shasum -a 256` followed by the downloaded filename. If your Mac permits the package, open it and follow the installer to install Plannix in Applications.
+
+## Move to another computer
+
+1. In Settings, make a **full SQLite backup**. JSON exports omit attachment contents.
+2. Transfer the backup privately. Install Plannix on the new device, back up any existing destination workspace, then restore the transferred database. Restore replaces the destination workspace.
+3. Copy local video files separately and locate moved files in Media Player. Update paths in tasks and Watch queue. Unfinished downloads and device-specific settings stay on the original computer.
+4. Reconnect Google services and re-enable any backup schedules on the new device.
+
 ## Offline and online features
 
 - **Offline** — Tasks, plans, events, reports, attachments, local video playback and local backups work on your PC. Video format support depends on the installed runtime. Keep Plannix running for desktop reminders.
@@ -81,7 +132,7 @@ Get-FileHash .\Plannix-Setup.exe -Algorithm SHA256
 
 ## Protect your data
 
-The default installation folder is `%LOCALAPPDATA%\Programs\Plannix`. Your database is stored under `Data\plannix.sqlite` inside the installation folder. **Use Settings → Storage & backups** to save a full copy before moving computers or restoring a workspace. SQLite backups include attachments and local media paths. Back up the video files themselves separately.
+On Windows, the default installation folder is `%LOCALAPPDATA%\Programs\Plannix`. Your database is stored under `Data\plannix.sqlite` inside that folder. On Linux the database normally lives under `~/.config/Plannix/Data`. On macOS it normally lives under `~/Library/Application Support/Plannix/Data`. Check Settings for the exact path. **Use Settings → Storage & backups** to save a full copy before moving computers or restoring a workspace. SQLite backups include attachments and local media paths. Back up the video files themselves separately.
 
 The local database and its backups are unencrypted. Store them privately. Never attach a database, CV, credentials or API key to a public issue.
 
