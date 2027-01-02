@@ -1,24 +1,34 @@
 <p align="center"><img src="assets/plannix.png" width="84" alt="Plannix"></p>
 <h1 align="center">Plannix</h1>
 <p align="center">Plan your workweek, organize what you want to learn, and track your progress on Windows, Linux and macOS.</p>
-<p align="center"><strong><a href="#download-plannix-200">Download for Windows, Linux or macOS</a></strong> · <a href="#quick-install-or-update-with-powershell">Windows PowerShell</a> · <a href="#install-on-linux">Linux Terminal</a> · <a href="#install-on-macos">Mac Terminal</a></p>
+<p align="center"><strong><a href="#download-plannix-210">Download for Windows, Linux or macOS</a></strong> · <a href="#quick-install-or-update-with-powershell">Windows PowerShell</a> · <a href="#install-on-linux">Linux Terminal</a> · <a href="#install-on-macos">Mac Terminal</a></p>
 
 Plannix is a desktop planner for people balancing work and independent study. Start with today's tasks on the dashboard, turn a course into a roadmap, and use Focus mode to work through one task at a time. Your workspace lives in a local SQLite database. The core planner works offline without an account.
 
 [Watch the Egyptian Arabic walkthrough (MP4, 1080p)](https://github.com/Islamatef100/Plannix/releases/download/v1.0.2/Plannix-Demo-EG.mp4) · 5 min 18 sec · Sample workspace
 
-## Download Plannix 2.0.0
+## Download Plannix 2.1.0
 
 | Operating system | Installer | Installation |
 | --- | --- | --- |
-| Windows 10 or 11, x64 | [Plannix-Setup.exe](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-Setup.exe) | [Windows setup](#install-on-windows) |
-| Ubuntu or Debian desktop, x64 | [Plannix-linux-amd64.deb](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-linux-amd64.deb) | [Linux setup](#install-on-linux) |
-| macOS, Apple Silicon | [Plannix-macOS-arm64.pkg](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-macOS-arm64.pkg) | [Mac setup](#install-on-macos) |
-| macOS, Intel | [Plannix-macOS-x64.pkg](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-macOS-x64.pkg) | [Mac setup](#install-on-macos) |
+| Windows 10 or 11, x64 | [Plannix-Setup.exe](https://github.com/Islamatef100/Plannix/releases/download/v2.1.0/Plannix-Setup.exe) | [Windows setup](#install-on-windows) |
+| Ubuntu or Debian desktop, x64 | [Plannix-linux-amd64.deb](https://github.com/Islamatef100/Plannix/releases/download/v2.1.0/Plannix-linux-amd64.deb) | [Linux setup](#install-on-linux) |
+| macOS, Apple Silicon | [Plannix-macOS-arm64.pkg](https://github.com/Islamatef100/Plannix/releases/download/v2.1.0/Plannix-macOS-arm64.pkg) | [Mac setup](#install-on-macos) |
+| macOS, Intel | [Plannix-macOS-x64.pkg](https://github.com/Islamatef100/Plannix/releases/download/v2.1.0/Plannix-macOS-x64.pkg) | [Mac setup](#install-on-macos) |
 
-[Release notes](https://github.com/Islamatef100/Plannix/releases/tag/v2.0.0) · [SHA-256 checksums](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/SHA256SUMS.txt)
+[Release notes](https://github.com/Islamatef100/Plannix/releases/tag/v2.1.0) · [SHA-256 checksums](https://github.com/Islamatef100/Plannix/releases/download/v2.1.0/SHA256SUMS.txt)
 
-Plannix 2.0.0 brings the same workspace and layout to Electron on Windows, Linux and macOS. The app includes its own desktop runtime and SQLite service. No separate Electron, Node.js or .NET SDK installation is needed.
+**New in 2.1.0**  Plannix now works in English and Egyptian Arabic. English is the default. Open **Settings → Interface language → العربية** to move the sidebar to the right and switch the calendar, forms and reminders to Arabic. The choice is saved offline with your workspace.
+
+<div dir="rtl" lang="ar-EG">
+
+**عايز تستخدم Plannix بالعربي؟** افتح الإعدادات واختار «العربية» من «لغة الواجهة». ولو حابب ترجع للإنجليزي، اختار English من نفس المكان. مش محتاج تعيد تشغيل البرنامج.
+
+</div>
+
+![Plannix in Arabic with a right-to-left task calendar](assets/arabic.png)
+
+Plannix runs on Windows, Linux and macOS. The app includes its own desktop runtime and SQLite service. No separate Electron, Node.js or .NET SDK installation is needed.
 
 **Upgrading from Windows 1.x?** Make a full SQLite backup in Settings, close Plannix and keep the same installation folder. Your existing workspace stays in place. The PowerShell command below also installs the latest release.
 
@@ -47,7 +57,7 @@ You need the Windows prerequisites listed below. To choose your own folder or sk
 ### Interactive installation
 
 1. Use **Windows 10 or 11 (64-bit)** with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48). Install missing prerequisites before going offline.
-2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v2.0.0/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
+2. Download [Plannix-Setup.exe for Windows x64](https://github.com/Islamatef100/Plannix/releases/download/v2.1.0/Plannix-Setup.exe). GitHub's automatically generated source archives contain this guide and screenshots.
 3. Run the installer. Choose a private folder where your Windows account can write files, select whether to create a desktop shortcut, and review the installation.
 4. Open Plannix from the Start menu or the desktop shortcut. For an update, back up your workspace, close Plannix and install into the same folder.
 
